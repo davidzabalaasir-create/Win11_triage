@@ -18,9 +18,10 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install ruff
@@ -37,8 +38,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -67,11 +68,12 @@ jobs:
   build-exe:
     needs: test
     runs-on: windows-latest
+    timeout-minutes: 45
     permissions:
       contents: write  # solo para adjuntar los binarios a la release
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -173,7 +175,7 @@ jobs:
           if (-not $pkg) { throw "El paquete no quedó instalado" }
           & (Join-Path $pkg.InstallLocation "win11-triage.exe") --version
           Remove-AppxPackage -Package $pkg.PackageFullName
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: win11-triage-windows
           path: |
@@ -183,7 +185,7 @@ jobs:
             dist/win11-triage-portable-*.zip
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
