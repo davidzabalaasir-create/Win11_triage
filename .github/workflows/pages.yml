@@ -2,7 +2,7 @@ name: Página web
 
 on:
   push:
-    branches: [main]
+    branches: [main, root]
     paths: ["site/**", "docs/*.png", "win11_triage/assets/icon.png", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
